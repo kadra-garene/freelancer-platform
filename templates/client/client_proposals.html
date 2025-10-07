@@ -1,0 +1,160 @@
+<style>
+/* General page styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+/* Headings */
+h1 {
+    text-align: center;
+    color: #2c3e50;
+}
+
+h2 {
+    color: #34495e;
+    margin-top: 30px;
+}
+
+/* Table styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #3498db;
+    color: white;
+    text-transform: uppercase;
+}
+
+tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* No proposals message */
+p {
+    font-style: italic;
+    color: #777;
+}
+
+/* Back button */
+a {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 8px 16px;
+    background-color: #3498db;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+a:hover {
+    background-color: #2980b9;
+}
+
+/* Status colors */
+.status-pending {
+    color: orange;
+    font-weight: bold;
+}
+
+.status-accepted {
+    color: green;
+    font-weight: bold;
+}
+
+.status-rejected {
+    color: red;
+    font-weight: bold;
+}
+
+/* Action buttons */
+button.btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    color: #fff;
+    font-size: 14px;
+}
+
+.btn-success { background-color: #28a745; }
+.btn-success:hover { background-color: #218838; }
+
+.btn-danger { background-color: #dc3545; }
+.btn-danger:hover { background-color: #c82333; }
+</style>
+
+<h1>Applications for Your Jobs</h1>
+
+{% if projects %}
+    {% for project in projects %}
+        <h2>{{ project.title }}</h2>
+        {% if project.proposals.all %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Freelancer</th>
+                        <th>Proposal</th>
+                        <th>Submitted At</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for proposal in project.proposals.all %}
+                    <tr>
+                        <td>{{ proposal.freelancer.username }}</td>
+                        <td>{{ proposal.proposal_text }}</td>
+                        <td>{{ proposal.created_at|date:"M d, Y H:i" }}</td>
+                        <td>
+                            {% if proposal.status == "pending" %}
+                                <span class="status-pending">Pending</span>
+                            {% elif proposal.status == "accepted" %}
+                                <span class="status-accepted">Accepted</span>
+                            {% else %}
+                                <span class="status-rejected">Rejected</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if proposal.status == "pending" %}
+                                <form method="post" style="display:inline;">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="proposal_id" value="{{ proposal.id }}">
+                                    <input type="hidden" name="action" value="accept">
+                                    <button type="submit" class="btn btn-success">Accept</button>
+                                </form>
+                                <form method="post" style="display:inline;">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="proposal_id" value="{{ proposal.id }}">
+                                    <input type="hidden" name="action" value="reject">
+                                    <button type="submit" class="btn btn-danger">Reject</button>
+                                </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No applications yet for this job.</p>
+        {% endif %}
+        <hr>
+    {% endfor %}
+{% else %}
+    <p>You have not posted any jobs yet.</p>
+{% endif %}
+
+<a href="{% url 'client_dashboard' %}">⬅ Back to Dashboard</a>

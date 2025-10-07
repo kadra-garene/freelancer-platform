@@ -1,0 +1,63 @@
+{% include "freelancer/navbar.html" %}
+{% block content %}
+<h1>Browse Jobssss</h1>
+
+<div class="jobs-list">
+    {% for job in jobs %}
+    <div class="job-card">
+        <h3>{{ job.title }}</h3>
+        <p><strong>Description:</strong> {{ job.description }}</p>
+        <p><strong>Category:</strong> {{ job.category }}</p>
+        <p><strong>Skills Required:</strong> {{ job.skills_required }}</p>
+        <p><strong>Deadline:</strong> {{ job.deadline }}</p>
+
+        <a href="{% url 'job:apply_jobs' job.id %}" class="apply-btn">Apply</a>
+    </div>
+    {% empty %}
+    <p>No jobs posted yet.</p>
+    {% endfor %}
+</div>
+
+<style>
+.jobs-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.job-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease-in-out;
+}
+
+.job-card:hover {
+    transform: translateY(-5px);
+}
+
+.job-card h3 {
+    color: #007bff;
+}
+
+.job-card p {
+    color: black;
+}
+
+.apply-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: #28a745;
+    color: #fff;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.apply-btn:hover {
+    background: #218838;
+}
+</style>
+{% endblock %}

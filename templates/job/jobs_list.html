@@ -1,0 +1,95 @@
+
+
+<style>
+  body {
+    background-color: #f4f4f4;
+    font-family: Arial, sans-serif;
+  }
+
+  h1 {
+    text-align: center;
+    color: #333;
+    margin: 30px 0;
+  }
+
+  .jobs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 0 20px 40px;
+  }
+
+  .job-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease-in-out;
+  }
+
+  .job-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .job-card h3 {
+    color: #007bff;
+    margin-bottom: 10px;
+  }
+
+  .job-card p {
+    color: #555;
+    margin: 5px 0;
+  }
+
+  .job-card a {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 12px;
+    background-color: #007bff;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+  }
+
+  .job-card a:hover {
+    background-color: #0056b3;
+  }
+</style>
+
+<h1>Available Jobs</h1>
+<form method="GET" class="mb-4">
+        <div class="input-group">
+            <input type="text" name="q" class="form-control" placeholder="Search jobs by title or description"
+                   value="{{ request.GET.q }}">
+            <button class="btn btn-primary" type="submit">Search</button>
+        </div>
+    </form>
+
+{% if jobs %}
+  <div class="jobs-grid">
+    {% for job in jobs %}
+      <div class="job-card">
+        <h3>{{ job.title }}</h3>
+        <p><strong>Description:</strong> {{ job.description }}</p>
+        <p><strong>Category:</strong> {{ job.category }}</p>
+        <p><strong>Deadline:</strong> {{ job.deadline }}</p>
+        <a href="{% url 'freelancer:job_detail' job.id %}">apply</a>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p style="text-align: center; margin-top: 30px;">No jobs have been posted yet.</p>
+{% endif %}
+
+
+
+<ul>
+    {% for job in jobs %}
+        <li>
+            <a href="{% url 'job:job_detail'%}">{{ job.title }}</a>: {{ job.description }}
+        </li>
+    {% empty %}
+        <li>No jobs available at the moment.</li>
+    {% endfor %}
+</ul>

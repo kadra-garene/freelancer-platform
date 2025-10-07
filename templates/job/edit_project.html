@@ -1,0 +1,13 @@
+{% extends "core/main.html" %}
+
+{% block content %}
+<h1>Edit Project: {{ project.title }}</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save Changes</button>
+</form>
+
+<a href="{% url 'job:my_projects' %}">Back to My Projects</a>
+{% endblock %}

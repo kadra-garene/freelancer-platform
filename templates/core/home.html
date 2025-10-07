@@ -1,0 +1,12 @@
+{% block content%}
+<h2>Welcome, {{ user.username }}!</h2>
+<p>You are signed in as: {{ user.role }}</p>
+
+{% if user.role == 'freelancer' %}
+    <a href="#">Browse Available Jobs</a>
+{% elif user.role == 'client' %}
+    <a href="#">Post a New Job</a>
+{% elif user.role == 'admin' %}
+    <a href="#">Go to Admin Panel</a>
+{% endif %}
+{%endblock%}

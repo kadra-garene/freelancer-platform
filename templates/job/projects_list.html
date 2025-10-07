@@ -1,0 +1,15 @@
+{% extends 'core/main.html' %}
+<h1>Projects List</h1>
+
+    <ul>
+        {% for project in projects %}
+            <li>
+                <strong>{{ project.title }}</strong><br/>
+                {{ project.description }}
+            </li>
+        {% empty %}
+            <li>No projects available.</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'client:client_dashboard' %}">Back to Dashboard</a>

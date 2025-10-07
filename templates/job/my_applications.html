@@ -1,0 +1,15 @@
+<h1>My Applications</h1>
+
+{% if proposals %}
+    <ul>
+        {% for proposal in proposals %}
+            <li>
+                <strong>Job:</strong> {{ proposal.job.title }} <br>
+                <strong>Proposal:</strong> {{ proposal.proposal_text }} <br>
+                <small>Submitted: {{ proposal.created_at }}</small>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>You haven’t applied to any jobs yet.</p>
+{% endif %}

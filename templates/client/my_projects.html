@@ -1,0 +1,96 @@
+{% extends "core/main.html" %}
+
+{% block content %}
+<style>
+  body {
+    background-color: #f4f4f45b;
+    font-family: Arial, sans-serif;
+  }
+
+  h1 {
+    text-align: center;
+    color: #333333ff;
+    margin-bottom: 20px;
+  }
+
+  .projects-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease-in-out;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+  }
+
+  .card h3 {
+    margin-bottom: 10px;
+    color: #007bff;
+  }
+
+  .card p {
+    margin: 5px 0;
+    color: #555;
+  }
+
+  .card a {
+    text-decoration: none;
+    color: #007bff;
+    margin-right: 10px;
+    font-weight: bold;
+  }
+
+  .card a:hover {
+    text-decoration: underline;
+  }
+
+  a[href*="post_project"] {
+    display: block;
+    width: max-content;
+    margin: 20px auto;
+    padding: 10px 20px;
+    background: #007bff;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 5px;
+  }
+
+  a[href*="post_project"]:hover {
+    background: #0056b3;
+  }
+</style>
+<h1>My Projects</h1>
+
+{% if projects %}
+  <div class="projects-list">
+    {% for project in projects %}
+      <div class="card">
+        <h3>{{ project.title }}</h3>
+        <p><strong>Description:</strong> {{ project.description }}</p>
+        <p><strong>Budget:</strong> ${{ project.budget }}</p>
+        <p><strong>Category:</strong> {{ project.category }}</p>
+        <p><strong>Deadline:</strong> {{ project.deadline }}</p>
+        <p><strong>Skills Required:</strong> {{ project.skills_required }}</p>
+
+        <!-- Links for actions -->
+        <a href="{% url 'job:edit_project' project_id=project.id  %}">Edit</a> |
+        <a href="{% url 'job:delete_project' project_id=project.id %}">Delete</a>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>You haven’t posted any projects yet.</p>
+{% endif %}
+
+<a href="{% url 'post_project' %}">Post a New Project</a>
+{% endblock %}

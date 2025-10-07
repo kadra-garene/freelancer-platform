@@ -1,0 +1,11 @@
+{% block content %}
+<h1>Apply for: {{ job.title }}</h1>
+<p>{{ job.description }}</p>
+
+<form method="post" action="{% url 'job:apply_jobs' job.id %}">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Submit Proposal</button>
+</form>
+
+{% endblock %}

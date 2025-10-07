@@ -1,0 +1,252 @@
+
+{% block content %}
+<style>
+    /* Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Body */
+    body {
+      background-color: #f0f4f8;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    /* Container */
+    .container {
+      background-color: #ffffff;
+      padding: 40px 60px;
+      max-width: 400px;
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    /* Heading */
+    .container h1 {
+      font-size: 2.5rem;
+      color: #1e3a8a;
+      margin-bottom: 25px;
+    }
+
+    /* Form styling */
+    .container form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container form label {
+      font-size: 1.3rem;
+      color: #333;
+      margin-bottom: 8px;
+      align-self: flex-start;
+    }
+
+    .container form input {
+      width: 100%;
+      max-width: 350px;
+      padding: 12px 15px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1.3rem;
+    }
+
+    /* Button */
+    .my-button {
+      background-color: #2563eb;
+      border: none;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 6px;
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      margin-left: 0;
+      width: 100%;
+      max-width: 350px;
+      display: inline-block;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .my-button:hover {
+      background-color: #1e40af;
+    }
+
+    /* Remove underline on links */
+    a {
+      text-decoration: none;
+    }
+    .container h1 {
+  font-size: 2.8rem;
+  color: #1e3a8a;
+  margin-bottom: 20px;
+}
+
+.container h2 {
+  font-size: 1.8rem;
+  color: #2563eb;
+  margin-top: 30px;
+  margin-bottom: 10px;
+}
+
+.container p {
+  font-size: 1.2rem;
+  color: #555;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.container ul {
+  list-style: disc inside;
+  margin-bottom: 20px;
+  color: #444;
+  font-size: 1.1rem;
+}
+.post-project-container {
+    max-width: 700px;
+    margin: 50px auto;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.post-project-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #1F2937;
+}
+
+.post-project-container form input,
+.post-project-container form textarea,
+.post-project-container form select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.post-project-container form button {
+    width: 100%;
+    padding: 12px;
+    background-color: #1F2937;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.post-project-container form button:hover {
+    background-color: #374151;
+}
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body */
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to right, #f9f9f9, #e6f0ff);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #003366;
+  padding: 15px 30px;
+  color: white;
+  position: fixed;   /* FIXED at top */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.logo a {
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  transition: color 0.3s;
+}
+
+.nav-links li a:hover {
+  color: #ffcc00;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;   /* push down because navbar height */
+  margin-top: 70px;     /* ensures content not hidden behind nav */
+}
+
+.dashboard-box {
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: center;
+  max-width: 600px;
+}
+
+  </style>
+
+<div class='container'> 
+    <h1>Welcome to Our Freelance Platform</h1>
+  <p>Connect with top clients worldwide and grow your freelance career with ease.</p>
+
+  <h2>Why Choose Us?</h2>
+  <p>We provide:</p>
+  <ul>
+    <li>Trusted clients and secure payments</li>
+    <li>Easy-to-use platform with advanced tools</li>
+    <li>Community support and learning resources</li>
+  </ul>
+
+  <h2>Get Started Today!</h2>
+  <p>Create your free account and start finding your dream projects.</p>
+
+    <p>create an account <a  href="{%url 'sign-up'%}"> <button class='my-button' >sign up</button> </a></p><br>
+    <p> have an account  <a href="{%url 'sign_in'%}"> <button class='my-button'>sign in</button></p><br>
+</div>
+
+{% endblock %}

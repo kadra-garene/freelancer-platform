@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f7fa;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #007bff;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    .sidebar {
+      width: 220px;
+      background: #fff;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+      padding-top: 60px;
+    }
+    .sidebar a {
+      display: block;
+      padding: 15px;
+      color: #333;
+      text-decoration: none;
+    }
+    .sidebar a:hover {
+      background-color: #007bff;
+      color: #fff;
+    }
+    .main {
+      margin-left: 240px;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+    .card h3 {
+      margin-top: 0;
+      color: #007bff;
+    }
+    
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Client Dashboard</h1>
+</header>
+
+<div class="sidebar">
+  <a href="{% url 'client_dashboard'%}">🏠 Dashboard</a>
+  <a href="{% url 'job:post_project' %}">📌 Post Project</a>
+  <a href="{% url 'job:my_projects'%}">📂 My Projects</a>
+  <a href="{% url 'client_proposals'%}">📂 proposals</a>
+  <a href="{% url 'messages'%}">💬 Messages</a>
+  <a href="{% url 'payments'%}">💬 payments</a>
+  <a href="#">⚙️ Settings</a>
+  <a href="#">🚪 Logout</a>
+</div>
+
+<div class="main">
+  <div class="card">
+    <h3>Welcome Back!</h3>
+    <p>Here you can manage your posted projects and track freelancers’ proposals.</p>
+  </div>
+
+  <div class="card">
+    <h3>Recent Projects</h3>
+    <ul>
+      <li>Website Development – 5 Proposals</li>
+      <li>Logo Design – 3 Proposals</li>
+      <li>Mobile App UI – 7 Proposals</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Notifications</h3>
+    <p>You have <strong>2 new messages</strong> from freelancers.</p>
+  </div>
+</div>
+
+</body>
+</html>

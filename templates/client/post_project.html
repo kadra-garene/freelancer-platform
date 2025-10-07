@@ -1,0 +1,12 @@
+{% extends "core/main.html" %}
+
+{% block content %}
+<div class="post_project-container">
+<h2>Post a New Project</h2>
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Post Project</button>
+</form>
+</div>
+{% endblock %}
